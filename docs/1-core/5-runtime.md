@@ -2,7 +2,7 @@
 
 > durable 把"事实"（entry）、"状态"（document）和"正在做什么"（task）放在同一个提交里；UI 读已提交的视图，运维读报告和任务图。成本是：任何持久状态都必须能表达成一次 commit。
 
-版本：pi-durable **v1.6.1**。
+版本：pi-durable **v1.7.0**。
 
 ## 你会学到
 

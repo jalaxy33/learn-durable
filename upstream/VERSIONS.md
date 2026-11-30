@@ -1,15 +1,38 @@
 # README sources
 
-Snapshots downloaded 2026-11-26.
+Snapshots downloaded 2026-11-30.
 
 | File | Source | What it is |
 |---|---|---|
-| `pi-durable-README.v1.6.1.md` | tag `v1.6.1` (2026-11-25) | matches npm `@earendil-works/pi-durable@1.6.1`; current reference |
-| `pi-durable-README.main.md` | `main` @ 2026-11-26 | identical to `v1.6.1` at this time; kept to track main |
+| `pi-durable-README.v1.7.0.md` | tag `v1.7.0` (2026-11-27) | matches npm `@earendil-works/pi-durable@1.7.0`; current reference |
+| `pi-durable-README.main.md` | `main` @ 2026-11-30 | identical to `v1.7.0` at this time; kept to track main |
+| `pi-durable-README.v1.6.1.md` | tag `v1.6.1` (2026-11-25) | earlier release, kept for the diff |
 | `pi-durable-README.v1.6.0.md` | tag `v1.6.0` (2026-11-20) | earlier release, kept for the diff |
 
-`package.json` on main still says `1.6.0` and the CHANGELOG `[Unreleased]` section
-describes what differs.
+## 1.6.1 → 1.7.0
+
+**durable has no changes.** The CHANGELOG's `1.7.0` section is empty, and the README is
+byte-identical to `v1.6.1` (same 100,019 characters, same 48 examples; the examples are
+unchanged too). The release bumps the version in step with Pi and moves the dependency to
+`@earendil-works/chord@1.7.0`.
+
+`@earendil-works/chord@1.7.0` does have breaking changes, all outside what this project's
+material touches:
+
+1. Remote contracts lost variants: `grantable(...)` members plus `flags`, served with `admit`
+   that allows with `allow({ granted, ...data })`.
+2. A named query's argument schema is JSON only: a `bytes()` leaf is refused at declaration,
+   and non-strict-JSON arguments are refused `invalid/args`.
+3. `openStore()` / `importStore()` resolve with `ChordStore` (was the `Store` interface).
+4. A link's `bound` entry carries `granted` instead of `variant`; remote contract fingerprints
+   changed.
+5. `SyncFileSystem` gained `flushFile()`; `useVariant`/`TuiScope.variant` are now
+   `useLive`/`TuiScope.live`.
+6. Added `self.follow(over, attach)` for following a changing source.
+
+Our only Chord-facing example (35) uses `local`, `defineTable`, `defineFacet`, `self.table/tx/open`
+and `store.export/lastSeq`; it does not annotate the store type, so it still compiles. All 36
+lab examples pass on 1.7.0.
 
 ## 1.6.0 → 1.6.1
 

@@ -2,7 +2,7 @@
 
 > 先自己回答，再对答案。题在每篇末尾。
 
-版本：pi-durable **v1.6.1**。
+版本：pi-durable **v1.7.0**。
 
 ## 1. 基础
 
@@ -25,7 +25,7 @@
 
 ### 1.2 `settled.answer` 是什么？为什么示例要用 `commit` 去读？
 
-`settled.answer` 是 **EntryId（一个不透明的 ID；v1.6.1 里是数字）**，不是消息内容。
+`settled.answer` 是 **EntryId（一个不透明的 ID；1.x 里是数字）**，不是消息内容。
 
 答案是 `pi.generation` task 自己 append 的。示例里：
 

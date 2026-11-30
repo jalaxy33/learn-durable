@@ -2,7 +2,7 @@
 
 > 不锁行号：行号会随版本漂移。用章节名、示例编号、源码文件名定位。
 
-版本：pi-durable **v1.6.1**。
+版本：pi-durable **v1.7.0**。
 
 ## 1. 文档 ↔ README 章节
 
@@ -56,7 +56,17 @@ node --conditions=source --experimental-strip-types test/examples/13-chat.ts
 | 内置工具 | `packages/durable/src/tools/` |
 | code mode 扩展 | `packages/durable/src/codemode/` |
 
-## 4. v1.6.0 与 v1.6.1 的差异
+## 4. 版本差异
+
+### 1.6.1 → 1.7.0
+
+**durable 没有变化**：CHANGELOG 的 `1.7.0` 一节是空的，README 与 v1.6.1 字节相同（100,019 字符、同样 48 个示例，示例内容也未变）。这次发布只是版本号跟随 Pi，依赖升到 `@earendil-works/chord@1.7.0`。
+
+Chord 1.7.0 有 breaking changes，但都在本仓库材料未涉及的区域：远程契约去掉 variant 改为 `grantable(...)` + `flags`；命名查询参数只接受严格 JSON；`openStore()` 返回 `ChordStore`（原 `Store` 接口）；链接的 `bound` 带 `granted` 取代 `variant`；`useVariant` → `useLive`；新增 `self.follow(over, attach)`。
+
+`lab/` 的 36 个示例在 1.7.0 上全部通过；唯一涉及 Chord 的 35 未对 store 类型做注解，不受影响。
+
+### 1.6.0 → 1.6.1
 
 v1.6.1（2026-11-25）把原先在 main 上的 "Unreleased" 改动作了发布。全部是**返回值形状**：隐式联合改成带 `kind` 的标签联合，没有机制变化。
 
