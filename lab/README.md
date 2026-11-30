@@ -62,7 +62,7 @@ npm run typecheck          # tsc --noEmit
 | 02 | [`02-forks.ts`](examples/02-forks.ts) | `forkConversation` 从条目分叉；`defineDoc` 的 history/fork 组合决定文档继承哪一刻；条目不复制 | 通过 | [02-forks](notes/02-forks.md) |
 | 03 | `03-owned-conversations.ts` | — | 未做 | |
 | 04 | `04-watches.ts` | — | 未做 | |
-| 05 | `05-harness.ts` | — | 未做 | |
+| 05 | [`05-harness.ts`](examples/05-harness.ts) | Harness 的三层分离：存储 / 注册表（代码不落盘）/ 会话的 agent 选择；根会话 id 1 只在首次创建；`AgentDoc` 存的选择 vs `agent()` 解析的结果 | 通过 | [05-harness](notes/05-harness.md) |
 | 06 | `06-configuration.ts` | — | 未做 | |
 | 07 | `07-harness-conversations.ts` | — | 未做 | |
 | 08 | [`08-context.ts`](examples/08-context.ts) | 条目→请求消息的五条推导规则：`head` 开新上下文、`edits` 替换、中断/报错不发、工具结果按调用顺序、缺结果补合成错误 | 通过 | [08-context](notes/08-context.md) |
