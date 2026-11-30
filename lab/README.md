@@ -58,7 +58,7 @@ npm run typecheck          # tsc --noEmit
 | 序 | 文件 | 关键机制 | 状态 | 笔记 |
 |---|---|---|---|---|
 | 00 | `00-conversation.ts` | — | 未做 | |
-| 01 | `01-documents.ts` | — | 未做 | |
+| 01 | [`01-documents.ts`](examples/01-documents.ts) | scope × history × fork 的组合矩阵；`tx.doc` 可编辑副本首次使用即创建；`snapshot` vs `snapshotAsOf(条目ID)`；`checkpointWhen` 控制增量折叠 | 通过 | [01-documents](notes/01-documents.md) |
 | 02 | [`02-forks.ts`](examples/02-forks.ts) | `forkConversation` 从条目分叉；`defineDoc` 的 history/fork 组合决定文档继承哪一刻；条目不复制 | 通过 | [02-forks](notes/02-forks.md) |
 | 03 | `03-owned-conversations.ts` | — | 未做 | |
 | 04 | [`04-watches.ts`](examples/04-watches.ts) | 采集基线 + 唯一串行监听；回调期间落下的提交折叠成一次（多个 append 合成一个 op）；四种 `WatchEnd`；`failed` 是源可恢复失败、durable 不发 | 通过 | [04-watches](notes/04-watches.md) |
