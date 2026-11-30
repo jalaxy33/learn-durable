@@ -24,7 +24,7 @@ npm run typecheck          # tsc --noEmit
 | 17 | `17-print.ts` | print 模式：提交 prompt，打印答案 | — | 未做 | | |
 | 18 | [`18-json.ts`](examples/18-json.ts) | JSON 模式：原始 view 操作，或追加 entry + 每次变化触发的 `pi.live`，跑在 SQLite / JSONL / memory 上 | `ConversationView` 的窗口与 docs；ops 补丁 vs state 快照；折叠与积压整体替换；三种存储同构 | 通过 | 用 `DEEPSEEK_API_KEY` 切真模型 | [18-json](notes/18-json.md) |
 | 19 | [`19-inbox.ts`](examples/19-inbox.ts) | 忙碌时的 steer、follow-up、write 与撤回 | 忙时提交的四种去向；`pi.inbox` 队列；边界放置顺序；write 不排队；`continue` | 通过 | | [19-inbox](notes/19-inbox.md) |
-| 20 | `20-late-join.ts` | 运行中接入 view：先拿到运行中工具的输出，再看流式答案 | — | 未做 | | |
+| 20 | [`20-late-join.ts`](examples/20-late-join.ts) | 运行中接入 view：先拿到运行中工具的输出，再看流式答案 | 中途接入 = 快照 + 之后增量（无重放）；`pi.live` 的三类过程数据与节奏；`api.output` 是有界的过程；客户端要自己记 `shown` 去重 | 通过 | [20-late-join](notes/20-late-join.md) | | |
 | 21 | [`21-subagent-foreground.ts`](examples/21-subagent-foreground.ts) | 可重放的 subagent 工具，子会话归该调用所有，子 transcript 挂在调用下 | 子会话 `ownership: task`；`replay: "safe"` + owner 扫描 + `requestId` 的幂等三件套；`api.details` 暴露子会话；按条目 ID 读答案 | 通过 | 用 `DEEPSEEK_API_KEY` 切真模型 | [21-subagent-foreground](notes/21-subagent-foreground.md) |
 | 22 | [`22-subagent-background.ts`](examples/22-subagent-background.ts) | 常驻 subagent：生成、steer、停止、列出，答案回报给父会话，重启安全 | 文档记名字→会话；Anchor 后台任务让子会话越过主 agent 边界；Reporter 两阶段 + requestId + `reported[]`；`replay: "unsafe"` 的理由 | 通过 | 上游工具结果用 `content`（改成本地 `output`）；`exactOptionalPropertyTypes` 下 checkpoint 省略空字段 | [22-subagent-background](notes/22-subagent-background.md) |
 | 23 | [`23-child-tasks.ts`](examples/23-child-tasks.ts) | 一个 checkout 拥有并等待四笔支付：failFast、abort、重启 | 子任务 `ownership: task`；建任务+等待一次提交；三种 join policy；`failFast` 不带走父；abort 先子后父；`watchTaskGraph` 看树 | 通过 | | [23-child-tasks](notes/23-child-tasks.md) |
