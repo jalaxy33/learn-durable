@@ -64,7 +64,7 @@ npm run typecheck          # tsc --noEmit
 | 04 | [`04-watches.ts`](examples/04-watches.ts) | 采集基线 + 唯一串行监听；回调期间落下的提交折叠成一次（多个 append 合成一个 op）；四种 `WatchEnd`；`failed` 是源可恢复失败、durable 不发 | 通过 | [04-watches](notes/04-watches.md) |
 | 05 | [`05-harness.ts`](examples/05-harness.ts) | Harness 的三层分离：存储 / 注册表（代码不落盘）/ 会话的 agent 选择；根会话 id 1 只在首次创建；`AgentDoc` 存的选择 vs `agent()` 解析的结果 | 通过 | [05-harness](notes/05-harness.md) |
 | 06 | [`06-configuration.ts`](examples/06-configuration.ts) | 两层配置：`HarnessSettings` 不落盘、每次读（getter 活设置）vs 会话 `pi.agent` 按名字存；`null` 清回默认；名字活得比代码久；`AppTool` 泛型给工具挂元数据 | 通过 | [06-configuration](notes/06-configuration.md) |
-| 07 | `07-harness-conversations.ts` | — | 未做 | |
+| 07 | [`07-harness-conversations.ts`](examples/07-harness-conversations.ts) | 句柄按 id 比较（无状态）；`defineEntry` 给条目 `data` 定型；`createConversation` 的 agent/init 同提交；`fork` 拿“分叉条目那一刻”的 agent | 通过 | [07-harness-conversations](notes/07-harness-conversations.md) |
 | 08 | [`08-context.ts`](examples/08-context.ts) | 条目→请求消息的五条推导规则：`head` 开新上下文、`edits` 替换、中断/报错不发、工具结果按调用顺序、缺结果补合成错误 | 通过 | [08-context](notes/08-context.md) |
 | 09 | [`09-registry-reload.ts`](examples/09-registry-reload.ts) | 重载是同名原地替换（一次发布）；`wrapTool` 按名字环绕、随被环绕工具重载仍生效；`uninstall` 静默降级 | 通过 | [09-registry-reload](notes/09-registry-reload.md) |
 | 10 | [`10-extension-state.ts`](examples/10-extension-state.ts) | 扩展自有状态用文档；工具 `tx.doc` 首次写即创建；段落 `input.read.snapshot` 缺省当默认；`pi.system` 只追加变化 | 通过 | [10-extension-state](notes/10-extension-state.md) |
