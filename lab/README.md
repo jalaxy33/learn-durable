@@ -57,7 +57,7 @@ npm run typecheck          # tsc --noEmit
 
 | 序 | 文件 | 关键机制 | 状态 | 笔记 |
 |---|---|---|---|---|
-| 00 | `00-conversation.ts` | — | 未做 | |
+| 00 | [`00-conversation.ts`](examples/00-conversation.ts) | Session 最小用法：storage + context + 一次 `commit` 建会话；回调返回值即 commit 返回值；id 1 保留给根会话；Session 不跑任务 | 通过 | [00-conversation](notes/00-conversation.md) |
 | 01 | [`01-documents.ts`](examples/01-documents.ts) | scope × history × fork 的组合矩阵；`tx.doc` 可编辑副本首次使用即创建；`snapshot` vs `snapshotAsOf(条目ID)`；`checkpointWhen` 控制增量折叠 | 通过 | [01-documents](notes/01-documents.md) |
 | 02 | [`02-forks.ts`](examples/02-forks.ts) | `forkConversation` 从条目分叉；`defineDoc` 的 history/fork 组合决定文档继承哪一刻；条目不复制 | 通过 | [02-forks](notes/02-forks.md) |
 | 03 | [`03-owned-conversations.ts`](examples/03-owned-conversations.ts) | 一次提交建“后台任务 + 子会话 + 登记表”；`ownership` 与 `background` 是两个维度；`ConversationRecord.owner`；`requestId` 当固定名字；`fork: initial` 不继承登记表 | 通过 | [03-owned-conversations](notes/03-owned-conversations.md) |
