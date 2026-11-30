@@ -63,7 +63,7 @@ npm run typecheck          # tsc --noEmit
 | 03 | `03-owned-conversations.ts` | — | 未做 | |
 | 04 | `04-watches.ts` | — | 未做 | |
 | 05 | [`05-harness.ts`](examples/05-harness.ts) | Harness 的三层分离：存储 / 注册表（代码不落盘）/ 会话的 agent 选择；根会话 id 1 只在首次创建；`AgentDoc` 存的选择 vs `agent()` 解析的结果 | 通过 | [05-harness](notes/05-harness.md) |
-| 06 | `06-configuration.ts` | — | 未做 | |
+| 06 | [`06-configuration.ts`](examples/06-configuration.ts) | 两层配置：`HarnessSettings` 不落盘、每次读（getter 活设置）vs 会话 `pi.agent` 按名字存；`null` 清回默认；名字活得比代码久；`AppTool` 泛型给工具挂元数据 | 通过 | [06-configuration](notes/06-configuration.md) |
 | 07 | `07-harness-conversations.ts` | — | 未做 | |
 | 08 | [`08-context.ts`](examples/08-context.ts) | 条目→请求消息的五条推导规则：`head` 开新上下文、`edits` 替换、中断/报错不发、工具结果按调用顺序、缺结果补合成错误 | 通过 | [08-context](notes/08-context.md) |
 | 09 | [`09-registry-reload.ts`](examples/09-registry-reload.ts) | 重载是同名原地替换（一次发布）；`wrapTool` 按名字环绕、随被环绕工具重载仍生效；`uninstall` 静默降级 | 通过 | [09-registry-reload](notes/09-registry-reload.md) |
