@@ -61,7 +61,7 @@ npm run typecheck          # tsc --noEmit
 | 01 | `01-documents.ts` | — | 未做 | |
 | 02 | [`02-forks.ts`](examples/02-forks.ts) | `forkConversation` 从条目分叉；`defineDoc` 的 history/fork 组合决定文档继承哪一刻；条目不复制 | 通过 | [02-forks](notes/02-forks.md) |
 | 03 | `03-owned-conversations.ts` | — | 未做 | |
-| 04 | `04-watches.ts` | — | 未做 | |
+| 04 | [`04-watches.ts`](examples/04-watches.ts) | 采集基线 + 唯一串行监听；回调期间落下的提交折叠成一次（多个 append 合成一个 op）；四种 `WatchEnd`；`failed` 是源可恢复失败、durable 不发 | 通过 | [04-watches](notes/04-watches.md) |
 | 05 | [`05-harness.ts`](examples/05-harness.ts) | Harness 的三层分离：存储 / 注册表（代码不落盘）/ 会话的 agent 选择；根会话 id 1 只在首次创建；`AgentDoc` 存的选择 vs `agent()` 解析的结果 | 通过 | [05-harness](notes/05-harness.md) |
 | 06 | [`06-configuration.ts`](examples/06-configuration.ts) | 两层配置：`HarnessSettings` 不落盘、每次读（getter 活设置）vs 会话 `pi.agent` 按名字存；`null` 清回默认；名字活得比代码久；`AppTool` 泛型给工具挂元数据 | 通过 | [06-configuration](notes/06-configuration.md) |
 | 07 | `07-harness-conversations.ts` | — | 未做 | |
